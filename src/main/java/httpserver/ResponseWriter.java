@@ -6,9 +6,9 @@ import java.util.Map;
 
 public class ResponseWriter {
 
-    private static final Map<Integer, String> REASON_PHRASES = Map.of(200, "OK");
+    private static final Map<Integer, String> REASON_PHRASES = Map.of(200, "OK", 302, "Found");
 
-    public static void write(Response response, OutputStream output) {
+    public void write(Response response, OutputStream output) {
         try {
             var reasonPhrase = REASON_PHRASES.get(response.statusCode());
             var statusLine = "HTTP/1.1 " + response.statusCode() + " " + reasonPhrase + "\r\n";
